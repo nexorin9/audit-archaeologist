@@ -1,0 +1,39 @@
+# Audit Archaeologist Configuration
+# 医院制度文档考古分析工具配置文件
+
+# LLM API Configuration
+llm:
+  provider: openai           # LLM provider: openai | anthropic
+  model: gpt-4              # Model name
+  api_key: ""               # API key (use .env for secrets)
+  enabled: true             # Enable LLM features
+
+# Path Configuration
+paths:
+  data_dir: ./data          # Data directory
+  output_dir: ./data/output # Output directory
+
+# Feature Flags
+features:
+  enable_llm: true          # Enable LLM enhancement
+  enable_verbose: false     # Enable verbose logging
+  enable_file_log: false    # Enable file logging
+  enable_timeline: true     # Enable timeline building
+  enable_fossil_detection: true  # Enable fossil detection
+
+# Analysis Settings
+analysis:
+  similarity_threshold: 70  # Document similarity threshold (%)
+  fossil_score_threshold: 60  # Fossil detection threshold (0-100)
+  max_clause_length: 5000  # Max characters per clause
+
+# API Settings
+api:
+  port: 3000               # API server port
+  max_file_size: 10485760  # 10MB in bytes
+  max_files: 20           # Max files per request
+
+# Logging Settings
+logging:
+  level: info             # debug | info | warn | error
+  console_colors: true    # Enable colored console output
